@@ -1,11 +1,4 @@
-import pino from "pino";
-
-const logger = pino({
-  level: "info",
-  transport: {
-    target: "pino-pretty",
-    options: { colorize: true },
-  },
-});
-
-export default logger;
+export function logEvent(event, details = {}) {
+  const timestamp = new Date().toISOString();
+  console.log(JSON.stringify({ event, timestamp, ...details }));
+}
